@@ -417,4 +417,13 @@ body {
   .hero {
     padding: 48px 0;
   }
+}.profile-photo {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  margin-bottom: 18px;
+  display: block;
 }
