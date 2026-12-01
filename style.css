@@ -28,14 +28,14 @@ body {
 }
 
 .container {
-  max-width: 920px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 /* Navbar */
 .navbar {
-  background-color: rgba(250, 248, 245, 0.92);
+  background-color: rgba(250, 248, 245, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -47,7 +47,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 64px;
+  min-height: 64px;
+  gap: 16px;
 }
 
 .brand {
@@ -57,11 +58,13 @@ body {
   color: var(--primary);
   text-decoration: none;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .nav-links a {
@@ -80,7 +83,39 @@ body {
 .hero {
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 72px 0 64px;
+  padding: 68px 0 60px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-photo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 240px;
+  height: 310px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 14px;
+  border: 3px solid var(--accent);
+  box-shadow: 0 12px 28px rgba(20, 40, 75, 0.1);
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.03em;
 }
 
 .arabic-motto {
@@ -102,7 +137,7 @@ body {
 
 .hero h1 {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-size: clamp(2.4rem, 5vw, 3.3rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--text);
@@ -110,10 +145,10 @@ body {
 }
 
 .subtitle {
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   color: var(--muted);
-  max-width: 680px;
-  margin-bottom: 32px;
+  max-width: 620px;
+  margin-bottom: 30px;
 }
 
 .hero-actions {
@@ -406,24 +441,33 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
-  .nav-links {
-    display: none;
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+    gap: 6px;
   }
 
+  .nav-links {
+    gap: 14px;
+    font-size: 0.82rem;
+  }
+
+  .hero-grid,
   .about-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding: 48px 0;
+  .hero-photo-wrap {
+    order: -1;
   }
-}.profile-photo {
-  width: 112px;
-  height: 112px;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 50%;
-  border: 3px solid var(--accent);
-  margin-bottom: 18px;
-  display: block;
+
+  .profile-photo {
+    width: 210px;
+    height: 270px;
+  }
+
+  .hero {
+    padding: 44px 0;
+  }
 }
